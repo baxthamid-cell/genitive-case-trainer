@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Родительный падеж - Интерактивный тренажёр РКИ</title>
+    <style>
+        /* ============================================
+           ЦВЕТОВАЯ ПАЛИТРА - УЗБЕКСКИЙ ФЛАГ
+           ============================================ */
+        :root {
+            /* Узбекские цвета */
+            --uzbek-blue: #0099B5;
+            --uzbek-green: #1EB53A;
+            --uzbek-red: #CE1126;
+            --uzbek-white: #FFFFFF;
+            
+            /* Фон */
+            --main-background: #F0F8FF;
+            --card-background: #FFFFFF;
+            --quiz-background: #E6F7FF;
+            
+            /* Градиенты */
+            --header-gradient: linear-gradient(135deg, #0099B5 0%, #1EB53A 100%);
+            --button-gradient: linear-gradient(135deg, #0099B5 0%, #1EB53A 100%);
+            --button-gradient-hover: linear-gradient(135deg, #007A91 0%, #178F2E 100%);
+            
+            /* Акценты */
+            --primary: #0099B5;
+            --secondary: #1EB53A;
+            --warning: #FFA500;
+            --error: #CE1126;
+            
+            /* Текст */
+            --text-primary: #2C3E50;
+            --text-secondary: #5A6C7D;
+            --text-white: #FFFFFF;
+            
+            /* Обратная связь */
+            --correct-bg: #D4EDDA;
+            --correct-border: #1EB53A;
+            --correct-text: #155724;
+            
+            --incorrect-bg: #F8D7DA;
+            --incorrect-border: #CE1126;
+            --incorrect-text: #721C24;
+            
+            --hint-bg: #FFF3CD;
+            --hint-border: #FFA500;
+            --hint-text: #856404;
+            
+            /* Варианты ответов */
+            --option-bg: #FFFFFF;
+            --option-border: #D1E7F5;
+            --option-hover: #E6F7FF;
+            --option-selected: #0099B5;
+            
+            /* Статистика */
+            --stars-color: #FFD700;
+            --fire-color: #FF4500;
+            --timer-color: #0099B5;
+            
+            /* Тени */
+            --shadow-light: 0 2px 4px rgba(0, 153, 181, 0.1);
+            --shadow-medium: 0 4px 8px rgba(0, 153, 181, 0.15);
+            --shadow-strong: 0 8px 16px rgba(0, 153, 181, 0.2);
+            
+            /* Размеры */
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 12px;
+            
+            /* Переходы */
+            --transition: 0.3s ease;
+        }
+        
+        /* ============================================
+           БАЗОВЫЕ СТИЛИ
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--main-background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        /* ============================================
+           ЗАГОЛОВОК
+           ============================================ */
+        header {
+            background: var(--header-gradient);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+        
+        /* ============================================
+           НАВИГАЦИЯ УРОВНЕЙ
+           ============================================ */
+        .level-selector {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 2rem;
+        }
+        
+        .level-selector h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .level-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .level-btn {
+            background: var(--button-gradient);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius-md);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .level-btn:hover {
+            background: var(--button-gradient-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-strong);
+        }
+        
+        .level-btn.active {
+            background: var(--secondary);
+            box-shadow: var(--shadow-strong);
+        }
+        
+        /* ============================================
+           ТЕОРИЯ
+           ============================================ */
+        .theory-section {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 2rem;
+        }
+        
+        .theory-section h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+        
+        .theory-section h3 {
+            color: var(--text-primary);
+            margin: 1.5rem 0 1rem 0;
+        }
+        
+        .theory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            box-shadow: var(--shadow-light);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+        }
+        
+        .theory-table th {
+            background: var(--header-gradient);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .theory-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        
+        .theory-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .theory-table tr:hover {
+            background: var(--quiz-background);
+        }
+        
+        .example-box {
+            background: var(--hint-bg);
+            border-left: 4px solid var(--hint-border);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: var(--border-radius-md);
+        }
+        
+        .example-box strong {
+            color: var(--primary);
+        }
+        
+        .warning-box {
+            background: var(--incorrect-bg);
+            border-left: 4px solid var(--incorrect-border);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: var(--border-radius-md);
+        }
+        
+        .warning-box::before {
+            content: "⚠️ ";
+        }
+        
+        /* ============================================
+           СТАТИСТИКА
+           ============================================ */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
+        }
+        
+        /* ============================================
+           ВОПРОСЫ
+           ============================================ */
+        .quiz-container {
+            background: var(--quiz-background);
+            border: 2px solid var(--primary);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .question-number {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .question-level {
+            background: var(--secondary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .uzbek-context {
+            background: var(--hint-bg);
+            border-left: 4px solid var(--warning);
+            padding: 0.8rem;
+            margin: 1rem 0;
+            border-radius: var(--border-radius-md);
+            font-size: 0.95rem;
+        }
+        
+        .uzbek-context::before {
+            content: "🇺🇿 ";
+        }
+        
+        /* ============================================
+           ВАРИАНТЫ ОТВЕТОВ
+           ============================================ */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .option {
+            background: var(--option-bg);
+            border: 2px solid var(--option-border);
+            border-radius: var(--border-radius-md);
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .option:hover {
+            background: var(--option-hover);
+            border-color: var(--primary);
+            transform: translateX(8px);
+        }
+        
+        .option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+        }
+        
+        .option.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+            color: var(--incorrect-text);
+        }
+        
+        .option-letter {
+            font-weight: 700;
+            min-width: 30px;
+        }
+        
+        /* ============================================
+           ОБРАТНАЯ СВЯЗЬ
+           ============================================ */
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: var(--border-radius-md);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        
+        .feedback.correct {
+            background: var(--correct-bg);
+            border-left: 4px solid var(--correct-border);
+            color: var(--correct-text);
+        }
+        
+        .feedback.correct::before {
+            content: "✅ ";
+            font-size: 1.3rem;
+        }
+        
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            border-left: 4px solid var(--incorrect-border);
+            color: var(--incorrect-text);
+        }
+        
+        .feedback.incorrect::before {
+            content: "❌ ";
+            font-size: 1.3rem;
+        }
+        
+        .hint {
+            background: var(--hint-bg);
+            border-left: 4px solid var(--hint-border);
+            color: var(--hint-text);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: var(--border-radius-md);
+        }
+        
+        .hint::before {
+            content: "💡 ";
+            font-size: 1.2rem;
+        }
+        
+        .uzbek-comparison {
+            background: #FFF9E6;
+            border: 2px dashed var(--warning);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: var(--border-radius-md);
+        }
+        
+        .uzbek-comparison::before {
+            content: "🇺🇿 УЗ ↔ RU: ";
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* ============================================
+           КНОПКИ
+           ============================================ */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--button-gradient);
+            color: white;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .btn-primary:hover {
+            background: var(--button-gradient-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--quiz-background);
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* ============================================
+           РЕЗУЛЬТАТЫ
+           ============================================ */
+        .results-container {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-strong);
+            text-align: center;
+        }
+        
+        .results-container h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .result-item {
+            padding: 1.5rem;
+            background: var(--quiz-background);
+            border-radius: var(--border-radius-md);
+        }
+        
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .result-label {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #E0E0E0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--header-gradient);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           АДАПТИВНОСТЬ
+           ============================================ */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .option {
+                padding: 0.8rem 1rem;
+                font-size: 1rem;
+            }
+            
+            .level-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ============================================
+           УТИЛИТЫ
+           ============================================ */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ЗАГОЛОВОК -->
+    <header>
+        <h1>📚 Родительный падеж (Р.п.)</h1>
+        <div class="subtitle">Интерактивный тренажёр РКИ • Уровни A1-B2</div>
+        <div class="subtitle">Кого? Чего? • У, ОКОЛО, ВОЗЛЕ, ОТ, ИЗ, БЕЗ, ДЛЯ</div>
+        <div class="author">
+            Автор-разработчик: Бахтияр Хамидов<br>
+            Учитель РКИ, СОШ № 33, Гулистанский район, Сырдарьинская область, Узбекистан
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- ВЫБОР УРОВНЯ -->
+        <div class="level-selector">
+            <h2>📊 Выберите уровень сложности</h2>
+            <div class="level-buttons">
+                <button class="level-btn" onclick="setLevel('A1')">
+                    A1 - Начинающий<br>
+                    <small>Базовые конструкции</small>
+                </button>
+                <button class="level-btn" onclick="setLevel('A2')">
+                    A2 - Базовый<br>
+                    <small>Окончания и таблица</small>
+                </button>
+                <button class="level-btn" onclick="setLevel('B1')">
+                    B1 - Средний<br>
+                    <small>Предлоги и значения</small>
+                </button>
+                <button class="level-btn" onclick="setLevel('B2')">
+                    B2 - Продвинутый<br>
+                    <small>Глагольное управление</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- СТАТИСТИКА -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--stars-color);">⭐</div>
+                <div class="stat-value" id="stars">0</div>
+                <div class="stat-label">Звёзды</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--fire-color);">🔥</div>
+                <div class="stat-value" id="streak">0</div>
+                <div class="stat-label">Серия</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--secondary);">✅</div>
+                <div class="stat-value" id="correct-count">0</div>
+                <div class="stat-label">Правильно</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--error);">❌</div>
+                <div class="stat-value" id="incorrect-count">0</div>
+                <div class="stat-label">Ошибок</div>
+            </div>
+        </div>
+
+        <!-- ТЕОРИЯ (скрывается при начале теста) -->
+        <div id="theory-section" class="theory-section">
+            <h2>📖 Теория: Родительный падеж</h2>
+            
+            <h3>🎯 Вопросы:</h3>
+            <p><strong>Кого? Чего?</strong> (одушевлённые и неодушевлённые)</p>
+            
+            <h3>📝 Окончания:</h3>
+            <table class="theory-table">
+                <tr>
+                    <th>Род</th>
+                    <th>Именительный</th>
+                    <th>Родительный</th>
+                    <th>Пример</th>
+                </tr>
+                <tr>
+                    <td><strong>Мужской (он)</strong></td>
+                    <td>друг</td>
+                    <td>друг<strong>а</strong></td>
+                    <td>У друг<strong>а</strong> есть книга</td>
+                </tr>
+                <tr>
+                    <td><strong>Женский (она)</strong></td>
+                    <td>мама</td>
+                    <td>мам<strong>ы</strong></td>
+                    <td>У мам<strong>ы</strong> есть книга</td>
+                </tr>
+                <tr>
+                    <td><strong>Средний (оно)</strong></td>
+                    <td>окно</td>
+                    <td>окн<strong>а</strong></td>
+                    <td>Около окн<strong>а</strong> стоит стол</td>
+                </tr>
+                <tr>
+                    <td><strong>Множественное (они)</strong></td>
+                    <td>друзья</td>
+                    <td>друз<strong>ей</strong></td>
+                    <td>У друз<strong>ей</strong> есть книги</td>
+                </tr>
+            </table>
+            
+            <h3>🔑 Основные предлоги:</h3>
+            <table class="theory-table">
+                <tr>
+                    <th>Предлог</th>
+                    <th>Значение</th>
+                    <th>Пример</th>
+                </tr>
+                <tr>
+                    <td><strong>У</strong></td>
+                    <td>Принадлежность, место</td>
+                    <td>У <strong>мамы</strong> есть книга</td>
+                </tr>
+                <tr>
+                    <td><strong>ОКОЛО, ВОЗЛЕ</strong></td>
+                    <td>Рядом с чем-то</td>
+                    <td>Около <strong>школы</strong> есть парк</td>
+                </tr>
+                <tr>
+                    <td><strong>ОТ</strong></td>
+                    <td>Исходная точка</td>
+                    <td>От <strong>дома</strong> до школы</td>
+                </tr>
+                <tr>
+                    <td><strong>ИЗ</strong></td>
+                    <td>Откуда? (изнутри)</td>
+                    <td>Из <strong>школы</strong> домой</td>
+                </tr>
+                <tr>
+                    <td><strong>БЕЗ</strong></td>
+                    <td>Отсутствие</td>
+                    <td>Без <strong>учебника</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>ДЛЯ</strong></td>
+                    <td>Для кого? Для чего?</td>
+                    <td>Подарок для <strong>мамы</strong></td>
+                </tr>
+            </table>
+            
+            <div class="example-box">
+                <strong>ПРИМЕРЫ:</strong><br>
+                • У <strong>учителя</strong> (м.р.) есть книга<br>
+                • Около <strong>школы</strong> (ж.р.) парк<br>
+                • Без <strong>друга</strong> (м.р.) скучно<br>
+                • Много <strong>учеников</strong> (мн.ч.)
+            </div>
+            
+            <div class="warning-box">
+                <strong>Типичная ошибка узбекоязычных:</strong><br>
+                ❌ У меня книга <strong>моя мама</strong> (узб. структура: mening onamning kitоbi)<br>
+                ✅ У меня книга <strong>мамы</strong> (русск. структура: Р.п. для принадлежности)
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="startQuiz()">🚀 Начать тест</button>
+            </div>
+        </div>
+
+        <!-- КОНТЕЙНЕР ДЛЯ ВОПРОСОВ -->
+        <div id="quiz-section" class="hidden">
+            <div class="quiz-container" id="question-container">
+                <!-- Вопросы будут добавляться динамически -->
+            </div>
+        </div>
+
+        <!-- РЕЗУЛЬТАТЫ -->
+        <div id="results-section" class="hidden">
+            <div class="results-container">
+                <h2>🏆 Результаты теста</h2>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill">0%</div>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-value" id="result-correct">0</div>
+                        <div class="result-label">Правильных ответов</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="result-incorrect">0</div>
+                        <div class="result-label">Неправильных</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="result-total">0</div>
+                        <div class="result-label">Всего вопросов</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="result-stars">0</div>
+                        <div class="result-label">⭐ Звёзды</div>
+                    </div>
+                </div>
+                
+                <div class="button-group" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="restartQuiz()">🔄 Пройти заново</button>
+                    <button class="btn btn-secondary" onclick="showTheory()">📖 Вернуться к теории</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // БАЗА ДАННЫХ ВОПРОСОВ
+        // ============================================
+        
+        const questions = [
+            // ========== A1 УРОВЕНЬ (10 вопросов) ==========
+            {
+                level: 'A1',
+                question: 'У ... есть книга. (мама - Р.п.)',
+                options: ['маме', 'мамой', 'мамы', 'мама'],
+                correct: 2,
+                hint: 'Предлог У требует Родительного падежа. Вопрос: У кого?',
+                uzbek: 'Узбекский: Onamda kitob BOR. В русском: У + РОДИТЕЛЬНЫЙ ПАДЕЖ (мамы).'
+            },
+            {
+                level: 'A1',
+                question: 'Это книга ... (мама - Р.п.)',
+                options: ['мама', 'мамой', 'маме', 'мамы'],
+                correct: 3,
+                hint: 'Принадлежность (чья книга?) → Родительный падеж',
+                uzbek: 'Узбекский: onamNING kitobi (афф. -ning). Русский: РОДИТЕЛЬНЫЙ ПАДЕЖ (мамы).'
+            },
+            {
+                level: 'A1',
+                question: 'У ... есть собака. (друг - Р.п.)',
+                options: ['другом', 'друга', 'другу', 'друг'],
+                correct: 1,
+                hint: 'У + кого? → Родительный падеж',
+                uzbek: 'Узбекский: Do\'stimDA it bor. Русский: У + Р.п. (друга)'
+            },
+            {
+                level: 'A1',
+                question: 'Около ... стоит машина. (дом - Р.п.)',
+                options: ['дому', 'дом', 'дома', 'домом'],
+                correct: 2,
+                hint: 'ОКОЛО требует Родительного падежа. Около чего?',
+                uzbek: 'Узбекский: uy YONIDA (послелог yonida). Русский: ОКОЛО + Р.п. (дома)'
+            },
+            {
+                level: 'A1',
+                question: 'У меня нет ... (телефон - Р.п.)',
+                options: ['телефон', 'телефону', 'телефоном', 'телефона'],
+                correct: 3,
+                hint: 'НЕТ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Menda telefon YO\'Q. Русский: НЕТ + Р.п. (телефона)'
+            },
+            {
+                level: 'A1',
+                question: 'Это комната ... (брат - Р.п.)',
+                options: ['братом', 'брату', 'брат', 'брата'],
+                correct: 3,
+                hint: 'Чья комната? → Родительный падеж',
+                uzbek: 'Узбекский: akaм/ukamNING xonasi. Русский: Р.п. (брата)'
+            },
+            {
+                level: 'A1',
+                question: 'Возле ... есть парк. (школа - Р.п.)',
+                options: ['школе', 'школы', 'школой', 'школа'],
+                correct: 1,
+                hint: 'ВОЗЛЕ требует Родительного падежа. Возле чего?',
+                uzbek: 'Узбекский: maktab YONIDA. Русский: ВОЗЛЕ + Р.п. (школы)'
+            },
+            {
+                level: 'A1',
+                question: 'У ... красивый дом. (учитель - Р.п.)',
+                options: ['учитель', 'учителю', 'учителем', 'учителя'],
+                correct: 3,
+                hint: 'У кого? → Родительный падеж',
+                uzbek: 'Узбекский: o\'qituvchiDA. Русский: У + Р.п. (учителя)'
+            },
+            {
+                level: 'A1',
+                question: 'Это машина ... (папа - Р.п.)',
+                options: ['папе', 'папы', 'папа', 'папой'],
+                correct: 1,
+                hint: 'Чья машина? Принадлежность → Р.п.',
+                uzbek: 'Узбекский: otamNING mashinasi. Русский: Р.п. (папы)'
+            },
+            {
+                level: 'A1',
+                question: 'Около ... стоит дерево. (окно - Р.п.)',
+                options: ['окном', 'окну', 'окно', 'окна'],
+                correct: 3,
+                hint: 'ОКОЛО + чего? → Родительный падеж',
+                uzbek: 'Узбекский: deraza YONIDA. Русский: ОКОЛО + Р.п. (окна)'
+            },
+            
+            // ========== A2 УРОВЕНЬ (10 вопросов) ==========
+            {
+                level: 'A2',
+                question: 'У моей ... новая сумка. (сестра - Р.п.)',
+                options: ['сестрой', 'сестра', 'сестры', 'сестре'],
+                correct: 2,
+                hint: 'У + кого? Прилагательное согласуется: моей сестры',
+                uzbek: 'Узбекский: singlim/opamNING yangi sumkasi bor. Русский: У моей сестры (Р.п.)'
+            },
+            {
+                level: 'A2',
+                question: 'Недалеко от ... есть базар. (наш дом - Р.п.)',
+                options: ['нашему дому', 'нашего дома', 'нашим домом', 'наш дом'],
+                correct: 1,
+                hint: 'ОТ требует Родительного падежа. От чего?',
+                uzbek: 'Узбекский: uyimizDAN unchalik uzoq emas. Русский: ОТ + Р.п. (нашего дома)'
+            },
+            {
+                level: 'A2',
+                question: 'Я купил подарок для ... (мама - Р.п.)',
+                options: ['мама', 'мамой', 'мамы', 'маме'],
+                correct: 2,
+                hint: 'ДЛЯ + кого? → Родительный падеж',
+                uzbek: 'Узбекский: Onam UCHUN sovg\'a oldim. Русский: ДЛЯ + Р.п. (мамы)'
+            },
+            {
+                level: 'A2',
+                question: 'В классе много ... (ученик - Р.п. мн.ч.)',
+                options: ['ученик', 'ученикам', 'ученика', 'учеников'],
+                correct: 3,
+                hint: 'МНОГО + кого? → Родительный падеж множественного числа',
+                uzbek: 'Узбекский: Sinfda ko\'p o\'quvchilar bor. Русский: МНОГО + Р.п. мн.ч. (учеников)'
+            },
+            {
+                level: 'A2',
+                question: 'Без ... я не могу работать. (компьютер - Р.п.)',
+                options: ['компьютеру', 'компьютером', 'компьютер', 'компьютера'],
+                correct: 3,
+                hint: 'БЕЗ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: KompyuterSIZ ishlay olmayman. Русский: БЕЗ + Р.п. (компьютера)'
+            },
+            {
+                level: 'A2',
+                question: 'Из ... я иду домой. (школа - Р.п.)',
+                options: ['школы', 'школе', 'школа', 'школой'],
+                correct: 0,
+                hint: 'ИЗ + откуда? → Родительный падеж',
+                uzbek: 'Узбекский: MaktabDAN uyga ketyapman. Русский: ИЗ + Р.п. (школы)'
+            },
+            {
+                level: 'A2',
+                question: 'У меня нет ... (время - Р.п.)',
+                options: ['временем', 'время', 'временю', 'времени'],
+                correct: 3,
+                hint: 'НЕТ + чего? → Родительный падеж. ВРЕМЯ → ВРЕМЕНИ (особое окончание)',
+                uzbek: 'Узбекский: Menda vaqt yo\'q. Русский: НЕТ + Р.п. (времени - исключение!)'
+            },
+            {
+                level: 'A2',
+                question: 'Это тетрадь моего ... (брат - Р.п.)',
+                options: ['братом', 'брат', 'брата', 'брату'],
+                correct: 2,
+                hint: 'Принадлежность с прилагательным: моего брата',
+                uzbek: 'Узбекский: ukam/akamNING daftari. Русский: моего брата (Р.п.)'
+            },
+            {
+                level: 'A2',
+                question: 'Около ... растут цветы. (наш дом - Р.п.)',
+                options: ['нашим домом', 'нашего дома', 'нашему дому', 'наш дом'],
+                correct: 1,
+                hint: 'ОКОЛО + чего? Прилагательное согласуется',
+                uzbek: 'Узбекский: uyimiz yonida gullar o\'sadi. Русский: ОКОЛО нашего дома'
+            },
+            {
+                level: 'A2',
+                question: 'У ... нет денег. (студенты - Р.п. мн.ч.)',
+                options: ['студенты', 'студентам', 'студентами', 'студентов'],
+                correct: 3,
+                hint: 'У кого? + НЕТ чего? Оба Родительный падеж!',
+                uzbek: 'Узбекский: TalabalarDA pul yo\'q. Русский: У студентов (Р.п. мн.ч.)'
+            },
+            
+            // ========== B1 УРОВЕНЬ (10 вопросов) ==========
+            {
+                level: 'B1',
+                question: 'Он боится ... (темнота - Р.п.)',
+                options: ['темноте', 'темнотой', 'темнота', 'темноты'],
+                correct: 3,
+                hint: 'Глагол БОЯТЬСЯ требует Родительного падежа. Бояться чего?',
+                uzbek: 'Узбекский: U qorong\'iDAN qo\'rqadi. Русский: БОЯТЬСЯ + Р.п. (темноты)'
+            },
+            {
+                level: 'B1',
+                question: 'Мы ждём ... (автобус - Р.п.)',
+                options: ['автобус', 'автобуса', 'автобусу', 'автобусом'],
+                correct: 1,
+                hint: 'ЖДАТЬ + кого?/чего? → Родительный падеж',
+                uzbek: 'Узбекский: Biz avtobusNI kutmoqdamiz. Русский: ЖДАТЬ + Р.п. (автобуса)'
+            },
+            {
+                level: 'B1',
+                question: 'Я хочу ... (вода - Р.п.)',
+                options: ['воде', 'вода', 'воды', 'водой'],
+                correct: 2,
+                hint: 'ХОТЕТЬ может требовать Р.п. при обозначении части/количества',
+                uzbek: 'Узбекский: Men suv XOHLAYMAN. Русский: ХОТЕТЬ + Р.п. (воды - немного воды)'
+            },
+            {
+                level: 'B1',
+                question: 'Студенты добились ... (успех - Р.п.)',
+                options: ['успехом', 'успех', 'успеха', 'успеху'],
+                correct: 2,
+                hint: 'ДОБИТЬСЯ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Talabalar muvaffaqiyatGA erishdilar. Русский: ДОБИТЬСЯ + Р.п. (успеха)'
+            },
+            {
+                level: 'B1',
+                question: 'Мы испугались ... (собака - Р.п.)',
+                options: ['собаку', 'собака', 'собаки', 'собакой'],
+                correct: 2,
+                hint: 'ИСПУГАТЬСЯ + кого?/чего? → Родительный падеж',
+                uzbek: 'Узбекский: Biz itDAN qo\'rqib ketdik. Русский: ИСПУГАТЬСЯ + Р.п. (собаки)'
+            },
+            {
+                level: 'B1',
+                question: 'Он достиг ... (цель - Р.п.)',
+                options: ['целью', 'цели', 'цель', 'целям'],
+                correct: 1,
+                hint: 'ДОСТИЧЬ/ДОСТИГНУТЬ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: U maqsadGA erishdi. Русский: ДОСТИЧЬ + Р.п. (цели)'
+            },
+            {
+                level: 'B1',
+                question: 'Туристы приехали из ... (Самарканд - Р.п.)',
+                options: ['Самарканду', 'Самаркандом', 'Самарканда', 'Самарканд'],
+                correct: 2,
+                hint: 'ИЗ + откуда? → Родительный падеж (города)',
+                uzbek: 'Узбекский: Samarqand XALQINI... SamarqandDAN kelganlar. Русский: ИЗ + Р.п. (Самарканда)'
+            },
+            {
+                level: 'B1',
+                question: 'Около ... стоит памятник Тамерлану. (площадь - Р.п.)',
+                options: ['площадь', 'площади', 'площадью', 'площадям'],
+                correct: 1,
+                hint: 'ОКОЛО + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Maydon yonida Amir Temur haykali turibdi. Русский: ОКОЛО + Р.п. (площади)'
+            },
+            {
+                level: 'B1',
+                question: 'Недалеко от ... находится музей. (центр города - Р.п.)',
+                options: ['центр города', 'центру города', 'центра города', 'центром города'],
+                correct: 2,
+                hint: 'ОТ + чего? → Родительный падеж обоих слов',
+                uzbek: 'Узбекский: Shahar markaziDAN unchalik uzoqda emas. Русский: ОТ центра города (Р.п.)'
+            },
+            {
+                level: 'B1',
+                question: 'Кроме ..., в классе никого не было. (учитель - Р.п.)',
+                options: ['учителю', 'учителем', 'учителя', 'учитель'],
+                correct: 2,
+                hint: 'КРОМЕ + кого? → Родительный падеж',
+                uzbek: 'Узбекский: O\'qituvchidan TASHQARI sinfda hech kim yo\'q edi. Русский: КРОМЕ + Р.п. (учителя)'
+            },
+            
+            // ========== B2 УРОВЕНЬ (10 вопросов) ==========
+            {
+                level: 'B2',
+                question: 'Результаты исследования требуют ... (дополнительный анализ - Р.п.)',
+                options: ['дополнительный анализ', 'дополнительному анализу', 'дополнительного анализа', 'дополнительным анализом'],
+                correct: 2,
+                hint: 'ТРЕБОВАТЬ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Natijalar qo\'shimcha tahliлNI talab qiladi. Русский: ТРЕБОВАТЬ + Р.п.'
+            },
+            {
+                level: 'B2',
+                question: 'Учёные лишились ... (государственная поддержка - Р.п.)',
+                options: ['государственной поддержкой', 'государственную поддержку', 'государственной поддержки', 'государственная поддержка'],
+                correct: 2,
+                hint: 'ЛИШИТЬСЯ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Olimlar davlat yordamiDAN mahrum bo\'ldilar. Русский: ЛИШИТЬСЯ + Р.п.'
+            },
+            {
+                level: 'B2',
+                question: 'Депутаты избежали ... (прямой ответ - Р.п.)',
+                options: ['прямому ответу', 'прямой ответ', 'прямого ответа', 'прямым ответом'],
+                correct: 2,
+                hint: 'ИЗБЕЖАТЬ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Deputatlar to\'g\'ri javob berishDAN qochdilar. Русский: ИЗБЕЖАТЬ + Р.п.'
+            },
+            {
+                level: 'B2',
+                question: 'Выступление президента касалось ... (экономическая политика - Р.п.)',
+                options: ['экономической политике', 'экономическая политика', 'экономической политикой', 'экономической политики'],
+                correct: 3,
+                hint: 'КАСАТЬСЯ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Prezidentning nutqi iqtisodiy siyosatGA taalluqli edi. Русский: КАСАТЬСЯ + Р.п.'
+            },
+            {
+                level: 'B2',
+                question: 'Директор придерживается ... (строгая дисциплина - Р.п.)',
+                options: ['строгой дисциплине', 'строгая дисциплина', 'строгой дисциплины', 'строгой дисциплиной'],
+                correct: 2,
+                hint: 'ПРИДЕРЖИВАТЬСЯ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Direktor qat\'iy intizomGA rioya qiladi. Русский: ПРИДЕРЖИВАТЬСЯ + Р.п.'
+            },
+            {
+                level: 'B2',
+                question: 'Поэт искал ... (новые формы выражения - Р.п. мн.ч.)',
+                options: ['новые формы выражения', 'новым формам выражения', 'новых форм выражения', 'новыми формами выражения'],
+                correct: 2,
+                hint: 'ИСКАТЬ + что?/чего? → Родительный падеж (при абстрактных понятиях)',
+                uzbek: 'Узбекский: Shoir ifoda etishning yangi usullarini izladi. Русский: ИСКАТЬ + Р.п. (мн.ч.)'
+            },
+            {
+                level: 'B2',
+                question: 'Специалисты не заметили ... (серьёзная ошибка - Р.п.)',
+                options: ['серьёзную ошибку', 'серьёзная ошибка', 'серьёзной ошибки', 'серьёзной ошибкой'],
+                correct: 2,
+                hint: 'НЕ ЗАМЕТИТЬ + чего? → Родительный падеж (при отрицании)',
+                uzbek: 'Узбекский: Mutaxassislar jiddiy xatоNI sezmagan. Русский: НЕ ЗАМЕТИТЬ + Р.п. (при отрицании!)'
+            },
+            {
+                level: 'B2',
+                question: 'Мы не получили ... (официальное подтверждение - Р.п.)',
+                options: ['официальному подтверждению', 'официальное подтверждение', 'официального подтверждения', 'официальным подтверждением'],
+                correct: 2,
+                hint: 'НЕ ПОЛУЧИТЬ + чего? → Родительный падеж при отрицании',
+                uzbek: 'Узбекский: Biz rasmiy tasdiqNI olmadik. Русский: НЕ ПОЛУЧИТЬ + Р.п.'
+            },
+            {
+                level: 'B2',
+                question: 'Профессор желает ... успеха. (каждому студенту - Д.п., успех - Р.п.)',
+                options: ['каждый студент успех', 'каждого студента успех', 'каждому студенту успеха', 'каждому студенту успех'],
+                correct: 2,
+                hint: 'ЖЕЛАТЬ кому? (Д.п.) чего? (Р.п.) → двойное управление',
+                uzbek: 'Узбекский: Professor har bir talabаGA muvaffaqiyat tilaydi. Русский: ЖЕЛАТЬ (кому-Д.п.) (чего-Р.п.)'
+            },
+            {
+                level: 'B2',
+                question: 'Организаторы не ожидали ... (такая реакция публики - Р.п.)',
+                options: ['такую реакцию публики', 'такая реакция публики', 'такой реакции публики', 'такой реакцией публики'],
+                correct: 2,
+                hint: 'НЕ ОЖИДАТЬ + чего? → Родительный падеж',
+                uzbek: 'Узбекский: Tashkilotchilar jamoatchilikning bunday munosabatini kutmagan edi. Русский: НЕ ОЖИДАТЬ + Р.п.'
+            }
+        ];
+        
+        // ============================================
+        // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+        // ============================================
+        let currentLevel = null;
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let stats = {
+            stars: 0,
+            streak: 0,
+            correct: 0,
+            incorrect: 0
+        };
+        let selectedAnswer = null;
+        let answered = false;
+        
+        // ============================================
+        // ФУНКЦИИ
+        // ============================================
+        
+        function setLevel(level) {
+            currentLevel = level;
+            
+            // Обновить визуально
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.level-btn').classList.add('active');
+            
+            // Фильтровать вопросы по уровню
+            currentQuestions = questions.filter(q => q.level === level);
+            currentQuestionIndex = 0;
+            
+            // Перемешать вопросы
+            shuffleArray(currentQuestions);
+        }
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        function startQuiz() {
+            if (!currentLevel) {
+                alert('Пожалуйста, выберите уровень сложности!');
+                return;
+            }
+            
+            // Скрыть теорию, показать тест
+            document.getElementById('theory-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.remove('hidden');
+            
+            // Сбросить статистику
+            stats = { stars: 0, streak: 0, correct: 0, incorrect: 0 };
+            updateStats();
+            
+            // Показать первый вопрос
+            showQuestion();
+        }
+        
+        function showQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showResults();
+                return;
+            }
+            
+            const q = currentQuestions[currentQuestionIndex];
+            const container = document.getElementById('question-container');
+            
+            selectedAnswer = null;
+            answered = false;
+            
+            container.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">
+                        Вопрос ${currentQuestionIndex + 1} из ${currentQuestions.length}
+                    </div>
+                    <div class="question-level">${q.level}</div>
+                </div>
+                
+                <div class="question-text">${q.question}</div>
+                
+                <div class="options">
+                    ${q.options.map((opt, i) => `
+                        <div class="option" onclick="selectAnswer(${i})">
+                            <span class="option-letter">${String.fromCharCode(65 + i)})</span>
+                            <span>${opt}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="checkAnswer()" id="check-btn" disabled>
+                        Проверить ответ
+                    </button>
+                    <button class="btn btn-secondary" onclick="nextQuestion()" id="next-btn" disabled>
+                        Далее →
+                    </button>
+                </div>
+                
+                <div id="feedback-container"></div>
+            `;
+        }
+        
+        function selectAnswer(index) {
+            if (answered) return;
+            
+            selectedAnswer = index;
+            
+            // Обновить визуально
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === index) {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            // Активировать кнопку проверки
+            document.getElementById('check-btn').disabled = false;
+        }
+        
+        function checkAnswer() {
+            if (selectedAnswer === null || answered) return;
+            
+            answered = true;
+            const q = currentQuestions[currentQuestionIndex];
+            const isCorrect = selectedAnswer === q.correct;
+            
+            // Обновить статистику
+            if (isCorrect) {
+                stats.correct++;
+                stats.stars++;
+                stats.streak++;
+            } else {
+                stats.incorrect++;
+                stats.streak = 0;
+            }
+            updateStats();
+            
+            // Показать правильный/неправильный ответ
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                if (i === q.correct) {
+                    opt.classList.add('correct');
+                } else if (i === selectedAnswer && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Показать обратную связь
+            const feedbackContainer = document.getElementById('feedback-container');
+            feedbackContainer.innerHTML = `
+                <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                    ${isCorrect ? 
+                        '<strong>Отлично!</strong> Правильный ответ: <strong>' + q.options[q.correct] + '</strong>' :
+                        '<strong>Попробуйте ещё раз!</strong> Правильный ответ: <strong>' + q.options[q.correct] + '</strong>'
+                    }
+                </div>
+                
+                <div class="hint">
+                    <strong>Объяснение:</strong><br>${q.hint}
+                </div>
+                
+                <div class="uzbek-comparison">
+                    ${q.uzbek}
+                </div>
+            `;
+            
+            // Активировать кнопку "Далее"
+            document.getElementById('check-btn').disabled = true;
+            document.getElementById('next-btn').disabled = false;
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            showQuestion();
+        }
+        
+        function updateStats() {
+            document.getElementById('stars').textContent = stats.stars;
+            document.getElementById('streak').textContent = stats.streak;
+            document.getElementById('correct-count').textContent = stats.correct;
+            document.getElementById('incorrect-count').textContent = stats.incorrect;
+        }
+        
+        function showResults() {
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('results-section').classList.remove('hidden');
+            
+            const total = currentQuestions.length;
+            const percentage = Math.round((stats.correct / total) * 100);
+            
+            document.getElementById('result-correct').textContent = stats.correct;
+            document.getElementById('result-incorrect').textContent = stats.incorrect;
+            document.getElementById('result-total').textContent = total;
+            document.getElementById('result-stars').textContent = stats.stars;
+            
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = percentage + '%';
+        }
+        
+        function restartQuiz() {
+            document.getElementById('results-section').classList.add('hidden');
+            currentQuestionIndex = 0;
+            shuffleArray(currentQuestions);
+            stats = { stars: 0, streak: 0, correct: 0, incorrect: 0 };
+            updateStats();
+            startQuiz();
+        }
+        
+        function showTheory() {
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('quiz-section').classList.add('hidden');
+            document.getElementById('theory-section').classList.remove('hidden');
+            currentLevel = null;
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+        
+        // ============================================
+        // ИНИЦИАЛИЗАЦИЯ
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Тренажёр загружен успешно!');
+            console.log('Всего вопросов:', questions.length);
+            console.log('По уровням:', {
+                A1: questions.filter(q => q.level === 'A1').length,
+                A2: questions.filter(q => q.level === 'A2').length,
+                B1: questions.filter(q => q.level === 'B1').length,
+                B2: questions.filter(q => q.level === 'B2').length
+            });
+        });
+    </script>
+</body>
+</html>
