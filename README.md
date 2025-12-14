@@ -1,2 +1,2 @@
-# genitive-case-trainer
+index.html
 Smart trainer for Russian Case Declensions
